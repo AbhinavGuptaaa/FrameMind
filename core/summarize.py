@@ -9,9 +9,16 @@ from langchain_core.runnables import RunnablePassthrough, RunnableLambda
 
 load_dotenv()
 
+
+
+
+
 # Initialize and return the Gemini language model
 def get_llm():
     return ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite",google_api_key=os.getenv("GOOGLE_API_KEY"),temperature=0.3)
+
+
+
 
 
 # Split the transcript into smaller overlapping text chunks
@@ -22,3 +29,52 @@ def split_transcript(transcript: str) -> list:
     )
 
     return splitter.split_text(transcript)
+
+
+
+
+
+
+# Generate a complete summary using the Map-Reduce approach
+def summarize(transcript: str) -> str:
+    llm = get_llm()
+
+    # Create a prompt to summarize individual transcript chunks
+    map_prompt = ChatPromptTemplate.from_messages(
+        [
+            (
+                "system",
+                "Summarize this portion of a meeting transcript concisely."
+            ),
+            ("human", "{text}"),
+        ]
+    )
+
+    map_chain = map_prompt | llm | StrOutputParser()
+
+    # Split the transcript into smaller chunks
+    chunks = split_transcript(transcript)
+
+    # Generate a summary for each chunk
+    chunk_summaries = [map_chain.invoke({"text": chunk}) for chunk in chunks]
+
+    # Combine all individual summaries into a single string
+    combined = "\n\n".join(chunk_summaries)
+
+    # Create a prompt to generate the final meeting summary
+    combined_prompt = ChatPromptTemplate.from_messages(
+        [
+            (
+                "system",
+                "You are an expert meeting summarizer. Combine these partial summaries "
+                "into one final professional meeting summary in bullet points.",
+            ),
+            ("human", "{text}"),
+        ]
+    )
+
+    # Build the final summarization chain using LCEL
+    combined_chain = (
+        RunnablePassthrough() | RunnableLambda(lambda x: {"text": x}) | combined_prompt | llm | StrOutputParser())
+
+    return combined_chain.invoke(combined)
