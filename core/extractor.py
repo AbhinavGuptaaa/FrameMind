@@ -48,3 +48,17 @@ def extract_action_items(transcript:str)->str:
     )
 
     return chain.invoke(transcript)
+
+
+
+
+
+# Extract key decisions made during the meeting
+def extract_key_decisions(transcript: str) -> str:
+    chain = build_chain(
+        "You are an expert meeting analyst. From the meeting transcript, "
+        "extract all key decisions made. Format as a numbered list. "
+        "If none found say 'No key decisions found.'"
+    )
+
+    return chain.invoke(transcript)
