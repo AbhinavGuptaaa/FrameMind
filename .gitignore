@@ -1,1 +1,23 @@
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Downloaded audio and video
+downloads/
+*.wav
+*.webm
+*.mp3
+*.mp4
+*.m4a
+
+# macOS
+.DS_Store
