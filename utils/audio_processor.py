@@ -28,9 +28,6 @@ def download_youtube_audio(url: str) -> str:
 
     return filename
 
-data = download_youtube_audio("https://youtu.be/q90cWKfItQU?si=zOUvbRQ35eQhFEOV")
-
-
 
 def convert_to_wav(input_path: str) -> str:
     """Convert any audio/video file to WAV format using pydub."""
@@ -42,7 +39,6 @@ def convert_to_wav(input_path: str) -> str:
 
     return output_path
 
-data_final = convert_to_wav(data)
 
 def chunk_audio(wav_path: str, chunk_minutes: int = 10) -> list:
     audio = AudioSegment.from_wav(wav_path)
@@ -59,4 +55,17 @@ def chunk_audio(wav_path: str, chunk_minutes: int = 10) -> list:
 
     return chunks
 
-print(chunk_audio(data_final))
+
+def process_input(source: str) -> list:
+    if source.startswith("http://") or source.startswith("https://"):
+        print("Detected YouTube URL. Downloading audio...")
+        wav_path = download_youtube_audio(source)
+    else:
+        print("Detected local file. Converting to WAV...")
+        wav_path = convert_to_wav(source)
+
+    print("Chunking audio...")
+    chunks = chunk_audio(wav_path)
+    print(f"Audio ready – {len(chunks)} chunk(s) created.")
+
+    return chunks
