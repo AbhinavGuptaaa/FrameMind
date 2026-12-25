@@ -1,0 +1,48 @@
+# ── AI Video Assistant ── requirements.txt ─────────────────────
+# Python 3.12 recommended
+
+# ── Audio / Video Acquisition ──────────────────────────────────
+yt-dlp>=2024.4.9
+pydub>=0.25.1
+ffmpeg-python>=0.2.0
+
+# ── Speech-to-Text (Local Whisper) ─────────────────────────────
+openai-whisper>=20231117
+torch>=2.2.0
+torchaudio>=2.2.0
+
+# ── Speech-to-Text (Cloud Whisper) ─────────────────────────────
+groq
+
+# ── Translation (Hindi → English) ──────────────────────────────
+deep-translator>=1.11.4
+
+# ── LLM Orchestration — LangChain LCEL + Gemini ───────────────
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-text-splitters
+
+# ── RAG Pipeline ───────────────────────────────────────────────
+chromadb
+langchain-chroma
+sentence-transformers>=3.0.0
+langchain-huggingface
+huggingface-hub>=0.23.0
+tiktoken>=0.7.0
+
+# ── Streamlit UI ───────────────────────────────────────────────
+streamlit>=1.35.0
+streamlit-extras>=0.4.0
+watchdog>=4.0.0
+
+# ── PDF & TXT Export ───────────────────────────────────────────
+reportlab>=4.2.0
+fpdf2>=2.7.9
+
+# ── Utilities ──────────────────────────────────────────────────
+python-dotenv>=1.0.0
+numpy>=1.26.0
+tqdm>=4.66.0
+requests>=2.32.0
