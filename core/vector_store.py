@@ -10,3 +10,71 @@ from langchain_core.documents import Document
 CHROMA_DIR = "vector_db"
 COLLECTION_NAME = "meeting_transcript"
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"
+
+
+
+
+# Initialize the Hugging Face embedding model using the CPU
+def get_embeddings():
+    return HuggingFaceEmbeddings(
+        model_name=EMBEDDING_MODEL,
+        model_kwargs={"device": "cpu"}
+    )
+
+
+
+
+
+# Split the transcript into chunks, generate embeddings and store them in ChromaDB
+def build_vector_store(transcript: str) -> Chroma:
+    print("Building vector store...")
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=500,
+        chunk_overlap=50
+    )
+
+    chunks = splitter.split_text(transcript)
+
+    docs = [
+        Document(page_content=chunk, metadata={"chunk_index": i})
+        for i, chunk in enumerate(chunks)
+    ]
+
+    embeddings = get_embeddings()
+
+    vector_store = Chroma.from_documents(
+        documents=docs,
+        embedding=embeddings,
+        collection_name=COLLECTION_NAME,
+        persist_directory=CHROMA_DIR
+    )
+
+    return vector_store
+
+
+
+
+
+# Load the previously saved ChromaDB vector store from disk
+def load_vector_store() -> Chroma:
+    embeddings = get_embeddings()
+
+    vector_store = Chroma(
+        collection_name=COLLECTION_NAME,
+        embedding_function=embeddings,
+        persist_directory=CHROMA_DIR
+    )
+
+    return vector_store
+
+
+
+
+
+# Retrieve the most relevant transcript chunks using similarity search
+def get_retriever(vector_store: Chroma, k: int = 4):
+    return vector_store.as_retriever(
+        search_type="similarity",
+        search_kwargs={"k": k}
+    )
