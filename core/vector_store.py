@@ -14,12 +14,9 @@ EMBEDDING_MODEL = "all-MiniLM-L6-v2"
 
 
 
-# Initialize the Hugging Face embedding model using the CPU
+# Initialize the Hugging Face embedding model using the CPU (CPU bcz im on MAC)
 def get_embeddings():
-    return HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL,
-        model_kwargs={"device": "cpu"}
-    )
+    return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL,model_kwargs={"device": "cpu"})
 
 
 
@@ -33,7 +30,6 @@ def build_vector_store(transcript: str) -> Chroma:
         chunk_size=500,
         chunk_overlap=50
     )
-
     chunks = splitter.split_text(transcript)
 
     docs = [
