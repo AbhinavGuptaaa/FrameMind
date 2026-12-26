@@ -21,3 +21,9 @@ downloads/
 
 # macOS
 .DS_Store
+
+
+# ChromaDB Vector Database
+vector_db/
+chroma_db/
+*.sqlite3

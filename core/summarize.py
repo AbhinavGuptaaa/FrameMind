@@ -15,7 +15,7 @@ load_dotenv()
 
 # Initialize and return the Gemini language model
 def get_llm():
-    return ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite",google_api_key=os.getenv("GOOGLE_API_KEY"),temperature=0.3)
+    return ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite",google_api_key=os.getenv("GOOGLE_API_KEY"))
 
 
 
