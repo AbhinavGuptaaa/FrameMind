@@ -164,6 +164,28 @@ The current integration uses `/speech-to-text-translate` with `saaras:v2.5`. Sar
 | [core/vector_store.py](core/vector_store.py) | Local embeddings, Chroma persistence, and similarity retrieval |
 | [core/rag_engine.py](core/rag_engine.py) | Gemini client and CLI question-answering chains |
 
+## Author
+
+<div align="center">
+  <h3>Abhinav Gupta</h3>
+  <p>Computer Science Engineering<br>
+  SRM Institute of Science and Technology</p>
+  <a href="https://github.com/AbhinavGuptaaa">
+    <img src="https://img.shields.io/badge/Abhinav%20Gupta-7045CE?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Abhinav Gupta on GitHub">
+  </a>
+</div>
+
 ---
 
-Built by [Abhinav Gupta](https://github.com/AbhinavGuptaaa) · [Open FrameMind](https://framemind.streamlit.app/) · [Report an issue](https://github.com/AbhinavGuptaaa/FrameMind/issues)
+<div align="center">
+  <a href="https://framemind.streamlit.app/"><img src="assets/framemind.svg" width="54" alt="FrameMind waveform"></a>
+  <h3>FrameMind</h3>
+  <p><strong>From recordings to searchable notes.</strong></p>
+  <p>Built with Python, Whisper, Sarvam AI, Gemini, LangChain, and Streamlit.</p>
+  <p>If FrameMind saves you time, consider giving the project a star.</p>
+  <p>
+    <a href="https://framemind.streamlit.app/">Live Application</a> ·
+    <a href="https://github.com/AbhinavGuptaaa/FrameMind">GitHub Repository</a> ·
+    <a href="https://github.com/AbhinavGuptaaa/FrameMind/issues">Report an Issue</a>
+  </p>
+</div>
