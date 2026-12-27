@@ -266,8 +266,15 @@ def media(folder, link, upload):
         path.write_bytes(upload.getbuffer())
         return str(path)
     import yt_dlp
-    options = dict(format="bestaudio/best", noplaylist=True, quiet=True,
-                   outtmpl=str(folder / "input.%(ext)s"))
+    options = dict(
+    format="bestaudio/best",
+    noplaylist=True,
+    quiet=False,
+    check_formats=True,
+    retries=3,
+    fragment_retries=3,
+    outtmpl=str(folder / "input.%(ext)s"),
+)
     with yt_dlp.YoutubeDL(options) as client:
         return client.prepare_filename(client.extract_info(link, download=True))
 
