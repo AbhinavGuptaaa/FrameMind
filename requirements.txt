@@ -2,7 +2,8 @@
 # Python 3.12 recommended
 
 # ── Audio / Video Processing ─────────────────────────────────
-yt-dlp[default]>=2024.4.9
+yt-dlp[default]>=2026.12.12
+deno>=2.3.0
 pydub>=0.25.1
 audioop-lts; python_version >= "3.13"
 
